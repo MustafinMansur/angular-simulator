@@ -1,0 +1,38 @@
+@use 'font';
+@use 'normalize';
+
+:root {
+  --color-white: #FDFDFD;
+  --color-primary: #1A3E3E;
+  --color-border: #E1E3E4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+.container {
+  margin-inline: auto;
+  max-width: 1180px;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1 {
+  margin: 0;
+}
+
+
