@@ -1,1 +1,68 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+<header class="header">
+  <div class="header__container container">
+    <a class="header__logo" href="#">
+      <img class="header__logo-image" src="images/logo.svg" alt="Логотип компании">
+      <span class="header__logo-text">{{ companyName }}</span>
+    </a>
+
+    <nav class="header__nav">
+      <ul class="header__list">
+        <li class="header__item">
+          <a class="header__link" href="#">Главная</a>
+        </li>
+        <li class="header__item">
+          <a class="header__link" href="#">Про гида</a>
+        </li>
+        <li class="header__item">
+          <a class="header__link" href="#">Программа тура</a>
+        </li>
+        <li class="header__item">
+          <a class="header__link" href="#">Стоимость</a>
+        </li>
+        <li class="header__item">
+          <a class="header__link" href="#">Блог</a>
+        </li>
+        <li class="header__item">
+          <a class="header__link" href="#">Контакты</a>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="header__button" type="button">Консультация</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+  <div class="hero__container container">
+    <h1 class="hero__title">Насладись прогулкой в горах с&nbsp;командой единомышленников</h1>
+
+    <form class="hero__form">
+      <div class="hero__field">
+        <select class="hero__select" name="location" aria-label="Локация для тура">
+          <option value="" selected disabled>Локация для тура</option>
+          <option value="altai">Алтай</option>
+          <option value="tibet">Тибет</option>
+        </select>
+        <p class="hero__hint">выберите из списка</p>
+      </div>
+
+      <div class="hero__field">
+        <input class="hero__input" type="date" name="date" aria-label="Дата похода">
+        <p class="hero__hint">укажите дату</p>
+      </div>
+
+      <div class="hero__field">
+        <select class="hero__select" name="participants" aria-label="Участники">
+          <option value="" selected disabled>Участники</option>
+          <option value="1">1 человек</option>
+          <option value="2">2 человека</option>
+          <option value="3">3 и больше</option>
+        </select>
+        <p class="hero__hint">выберите из списка</p>
+      </div>
+
+      <button class="hero__button" type="submit">Найти программу</button>
+    </form>
+  </div>
+</section>
+</main>

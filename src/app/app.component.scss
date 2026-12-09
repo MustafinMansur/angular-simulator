@@ -1,0 +1,138 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 120px;
+  background-color: rgba(24, 18, 30, 0.5);
+  box-shadow: 0 2px 4px rgba(0 0 0 / 25%);
+}
+
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.header__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.header__logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 6.4px;
+  color: var(--color-white);
+}
+
+.header__list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.header__link {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.header__button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.hero {
+  height: 985px;
+  background-image: url('/images/hero-background.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__title {
+  max-width: 1080px;
+  color: var(--color-white);
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.hero__container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 41px;
+  height: 100%;
+  padding-bottom: 82px;
+}
+
+.hero__form {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 40px 0;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(3px);
+}
+
+.hero__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 270px;
+}
+
+.hero__select,
+.hero__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hero__select option {
+  color: var(--color-primary);
+}
+
+.hero__hint {
+  padding-left: 8px;
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.hero__button {
+  padding: 16px 36px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
