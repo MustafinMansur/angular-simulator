@@ -1,16 +1,60 @@
 import { Component } from '@angular/core';
-import { Color } from '../enums/Color';
+import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Color } from '../enums/color';
+import { IAdvantage } from '../interfaces/i-advantage';
 import { Collection } from './collection';
 import './training';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [FormsModule, DatePipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  companyName: string = 'РумТибет';
+  readonly companyName: string = 'РумТибет';
+
+  readonly advantages: IAdvantage[] = [
+    {
+      id: 1,
+      title: 'Опытный гид',
+      description:
+        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+      icon: 'images/guide-icon.svg',
+      theme: 'green',
+    },
+    {
+      id: 2,
+      title: 'Безопасный поход',
+      description:
+        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+      icon: 'images/safety-icon.svg',
+      theme: 'blue',
+    },
+    {
+      id: 3,
+      title: 'Лояльные цены',
+      description:
+        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+      icon: 'images/price-icon.svg',
+      theme: 'yellow',
+    },
+  ];
+
+  location: string = '';
+  tourDate: string = '';
+  participants: string = '';
+
+  liveInputValue: string = '';
+
+  currentDate: Date = new Date();
+
+  clickCount: number = 0;
+
+  isClockVisible: boolean = true;
+
+  isLoading: boolean = true;
 
   constructor() {
     console.log(this.isPrimaryColor(Color.RED));
@@ -18,22 +62,39 @@ export class AppComponent {
     this.saveLastVisitDate();
     this.saveVisitCount();
     this.testCollections();
+    this.startClock();
+    this.startLoading();
   }
 
-  isPrimaryColor(color: Color): boolean {
+  increaseCount(): void {
+    this.clickCount++;
+  }
+
+  decreaseCount(): void {
+    if (this.clickCount > 0) {
+      this.clickCount--;
+    }
+  }
+
+  toggleHeaderView(): void {
+    this.isClockVisible = !this.isClockVisible;
+  }
+
+  private isPrimaryColor(color: Color): boolean {
     return [Color.RED, Color.GREEN, Color.BLUE].includes(color);
   }
 
-  saveLastVisitDate(): void {
+  private saveLastVisitDate(): void {
     localStorage.setItem('lastVisitDate', new Date().toISOString());
   }
 
-  saveVisitCount(): void {
+  private saveVisitCount(): void {
     const savedCount = localStorage.getItem('visitCount');
     const newCount = Number(savedCount) + 1;
     localStorage.setItem('visitCount', String(newCount));
   }
-  testCollections(): void {
+
+  private testCollections(): void {
     const cities = new Collection<string>(['Алтай', 'Тибет', 'Эльбрус']);
     cities.replaceItem(0, 'Кавказ');
     console.log(cities.getAll());
@@ -43,4 +104,16 @@ export class AppComponent {
     console.log(prices.getAll());
     console.log(prices.getItem(5));
   }
+
+  private startClock(): void {
+    setInterval(() => {
+      this.currentDate = new Date();
+    }, 1000);
+  }
+
+  private startLoading(): void {
+  setTimeout(() => {
+    this.isLoading = false;
+  }, 2000);
+}
 }

@@ -1,68 +1,239 @@
-<header class="header">
-  <div class="header__container container">
-    <a class="header__logo" href="#">
-      <img class="header__logo-image" src="images/logo.svg" alt="Логотип компании">
-      <span class="header__logo-text">{{ companyName }}</span>
-    </a>
-
-    <nav class="header__nav">
-      <ul class="header__list">
-        <li class="header__item">
-          <a class="header__link" href="#">Главная</a>
-        </li>
-        <li class="header__item">
-          <a class="header__link" href="#">Про гида</a>
-        </li>
-        <li class="header__item">
-          <a class="header__link" href="#">Программа тура</a>
-        </li>
-        <li class="header__item">
-          <a class="header__link" href="#">Стоимость</a>
-        </li>
-        <li class="header__item">
-          <a class="header__link" href="#">Блог</a>
-        </li>
-        <li class="header__item">
-          <a class="header__link" href="#">Контакты</a>
-        </li>
-      </ul>
-    </nav>
-
-    <button class="header__button" type="button">Консультация</button>
+@if (isLoading) {
+  <div class="loader">
+    <img class="loader__icon" src="images/loader-icon.svg" alt="Загрузка" />
   </div>
-</header>
-<main>
-  <section class="hero">
-  <div class="hero__container container">
-    <h1 class="hero__title">Насладись прогулкой в горах с&nbsp;командой единомышленников</h1>
+} @else {
+  <header class="header">
+    <div class="header__top">
+      <div class="header__top-container container">
+        @if (isClockVisible) {
+          <span class="header__time">{{ currentDate | date: 'dd.MM.yyyy H:mm:ss' }}</span>
+        } @else {
+          <div class="header__counter">
+            <button
+              class="header__counter-button"
+              id="header-increase-btn"
+              type="button"
+              aria-label="Увеличить"
+              (click)="increaseCount()"
+            >
+              +
+            </button>
+            <span class="header__counter-value">{{ clickCount }}</span>
+            <button
+              class="header__counter-button"
+              id="header-decrease-btn"
+              type="button"
+              aria-label="Уменьшить"
+              [disabled]="clickCount === 0"
+              (click)="decreaseCount()"
+            >
+              −
+            </button>
+          </div>
+        }
 
-    <form class="hero__form">
-      <div class="hero__field">
-        <select class="hero__select" name="location" aria-label="Локация для тура">
-          <option value="" selected disabled>Локация для тура</option>
-          <option value="altai">Алтай</option>
-          <option value="tibet">Тибет</option>
-        </select>
-        <p class="hero__hint">выберите из списка</p>
+        <button
+          class="header__toggle-button"
+          id="header-toggle-btn"
+          type="button"
+          (click)="toggleHeaderView()"
+        >
+          {{ isClockVisible ? 'Показать кликер' : 'Показать дату' }}
+        </button>
       </div>
+    </div>
 
-      <div class="hero__field">
-        <input class="hero__input" type="date" name="date" aria-label="Дата похода">
-        <p class="hero__hint">укажите дату</p>
+    <div class="header__container container">
+      <a class="header__logo" href="#">
+        <img class="header__logo-image" src="images/logo.svg" alt="Логотип компании" />
+        <span class="header__logo-text">{{ companyName }}</span>
+      </a>
+
+      <nav class="header__nav">
+        <ul class="header__list">
+          <li class="header__item">
+            <a class="header__link" href="#">Главная</a>
+          </li>
+          <li class="header__item">
+            <a class="header__link" href="#">Про гида</a>
+          </li>
+          <li class="header__item">
+            <a class="header__link" href="#">Программа тура</a>
+          </li>
+          <li class="header__item">
+            <a class="header__link" href="#">Стоимость</a>
+          </li>
+          <li class="header__item">
+            <a class="header__link" href="#">Блог</a>
+          </li>
+          <li class="header__item">
+            <a class="header__link" href="#">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="header__button" id="header-consultation-btn" type="button">
+        Консультация
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero__container container">
+        <h1 class="hero__title">Насладись прогулкой в горах с&nbsp;командой единомышленников</h1>
+
+        <form class="hero__form">
+          <div class="hero__field">
+            <select
+              class="hero__select"
+              id="hero-location-select"
+              name="location"
+              aria-label="Локация для тура"
+              [(ngModel)]="location"
+            >
+              <option value="" disabled>Локация для тура</option>
+              <option value="altai">Алтай</option>
+              <option value="tibet">Тибет</option>
+            </select>
+            <p class="hero__hint">выберите из списка</p>
+          </div>
+
+          <div class="hero__field">
+            <input
+              class="hero__input"
+              id="hero-date-input"
+              type="date"
+              name="date"
+              aria-label="Дата похода"
+              [(ngModel)]="tourDate"
+            />
+            <p class="hero__hint">укажите дату</p>
+          </div>
+
+          <div class="hero__field">
+            <select
+              class="hero__select"
+              id="hero-participants-select"
+              name="participants"
+              aria-label="Участники"
+              [(ngModel)]="participants"
+            >
+              <option value="" disabled>Участники</option>
+              <option value="4">4 человека</option>
+              <option value="5">5 человек</option>
+              <option value="6">6 человек</option>
+              <option value="7">7 и больше</option>
+            </select>
+            <p class="hero__hint">выберите из списка</p>
+          </div>
+
+          <button
+            class="hero__button"
+            id="hero-search-btn"
+            type="submit"
+            [disabled]="!location || !tourDate || !participants"
+          >
+            Найти программу
+          </button>
+        </form>
       </div>
+    </section>
 
-      <div class="hero__field">
-        <select class="hero__select" name="participants" aria-label="Участники">
-          <option value="" selected disabled>Участники</option>
-          <option value="1">1 человек</option>
-          <option value="2">2 человека</option>
-          <option value="3">3 и больше</option>
-        </select>
-        <p class="hero__hint">выберите из списка</p>
+    <section class="live">
+      <div class="live__container container">
+        <input
+          class="live__input"
+          id="live-input"
+          type="text"
+          placeholder="Живой инпут"
+          aria-label="Живой ввод"
+          [(ngModel)]="liveInputValue"
+        />
+        <span class="live__value">{{ liveInputValue }}</span>
       </div>
+    </section>
 
-      <button class="hero__button" type="submit">Найти программу</button>
-    </form>
-  </div>
-</section>
-</main>
+    <section class="tour">
+      <div class="tour__container container">
+        <div class="tour__gallery">
+          <img class="tour__image" src="images/mountain-peak.jpg" alt="Горная вершина в облаках" />
+          <img
+            class="tour__image tour__image--front"
+            src="images/mountain-house.jpg"
+            alt="Дом в горах у леса"
+          />
+          <button
+            class="tour__play-button"
+            id="tour-play-btn"
+            type="button"
+            aria-label="Смотреть видео"
+          >
+            <img class="tour__play-icon" src="images/play-icon.svg" alt="" />
+          </button>
+        </div>
+        <div class="tour__info">
+          <div class="tour__heading">
+            <span class="tour__subtitle">о нашем походе</span>
+            <h2 class="tour__title">Исследуйте все горные массивы мира вместе с нами</h2>
+          </div>
+          <p class="tour__description">
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+            Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его
+            поисками в классической латинской литературе.
+          </p>
+          <button class="tour__button" id="tour-program-btn" type="button">Программа тура</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="programs">
+      <div class="programs__container container">
+        <div class="programs__info">
+          <div class="programs__heading">
+            <span class="programs__subtitle">наше предложение</span>
+            <h2 class="programs__title">Лучшие программы для тебя</h2>
+          </div>
+          <p class="programs__description">
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+          </p>
+          <ul class="programs__advantages">
+            @for (advantage of advantages; track advantage.id) {
+              <li class="programs__advantage">
+                <div
+                  class="programs__advantage-icon"
+                  [class]="'programs__advantage-icon--' + advantage.theme"
+                >
+                  <img class="programs__advantage-image" [src]="advantage.icon" alt="" />
+                </div>
+                <div class="programs__advantage-text">
+                  <h3 class="programs__advantage-title">{{ advantage.title }}</h3>
+                  <p class="programs__advantage-description">{{ advantage.description }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+          <button class="programs__button" id="programs-price-btn" type="button">
+            Стоимость программ
+          </button>
+        </div>
+        <div class="programs__gallery">
+          <img class="programs__image" src="images/turquoise-river.jpg" alt="Бирюзовая река" />
+          <img class="programs__image" src="images/canyon-hiker.jpg" alt="Турист в каньоне" />
+          <img
+            class="programs__image"
+            src="images/snowmobile.jpg"
+            alt="Турист на снегоходе в заснеженных горах"
+          />
+          <img
+            class="programs__image"
+            src="images/mineral-springs.jpg"
+            alt="Минеральные источники"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+}

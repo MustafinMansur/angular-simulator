@@ -5,6 +5,9 @@
   --color-white: #FDFDFD;
   --color-primary: #1A3E3E;
   --color-border: #E1E3E4;
+  --color-text: #18121E;
+  --color-accent: #F2BE22;
+  --color-background-secondary: #F3F5F4;
 }
 
 * {
@@ -20,6 +23,7 @@
 
 body {
   font-family: 'Nunito Sans', sans-serif;
+  color: var(--color-text);
 }
 
 .container {
