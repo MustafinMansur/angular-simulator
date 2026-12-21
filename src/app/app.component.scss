@@ -154,8 +154,8 @@
   transition: opacity 0.3s ease;
 }
 
-.header__button:hover { 
-  opacity: 0.8; 
+.header__button:hover {
+  opacity: 0.8;
 }
 
 .hero {
@@ -478,8 +478,9 @@
   width: 250px;
   height: 250px;
   object-fit: cover;
-  transition: transform 0.3s ease;
-  box-shadow: 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .programs__image:hover {

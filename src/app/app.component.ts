@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Color } from '../enums/color';
+import { Color } from '../enums/Color';
 import { IAdvantage } from '../interfaces/i-advantage';
 import { Collection } from './collection';
 import './training';
@@ -12,7 +12,7 @@ import './training';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent {
+export class AppComponent implements OnDestroy {
   readonly companyName: string = 'РумТибет';
 
   readonly advantages: IAdvantage[] = [
@@ -56,6 +56,8 @@ export class AppComponent {
 
   isLoading: boolean = true;
 
+  private clockTimerId?: ReturnType<typeof setInterval>;
+
   constructor() {
     console.log(this.isPrimaryColor(Color.RED));
     console.log(this.isPrimaryColor(Color.YELLOW));
@@ -64,6 +66,10 @@ export class AppComponent {
     this.testCollections();
     this.startClock();
     this.startLoading();
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.clockTimerId);
   }
 
   increaseCount(): void {
@@ -106,14 +112,14 @@ export class AppComponent {
   }
 
   private startClock(): void {
-    setInterval(() => {
+    this.clockTimerId = setInterval(() => {
       this.currentDate = new Date();
     }, 1000);
   }
 
   private startLoading(): void {
-  setTimeout(() => {
-    this.isLoading = false;
-  }, 2000);
-}
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 2000);
+  }
 }
