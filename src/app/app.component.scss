@@ -497,3 +497,265 @@
 .programs__image:nth-child(3) {
   border-radius: 50px 0;
 }
+
+.destinations {
+  padding-block: 80px 100px;
+}
+
+
+.destinations__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+
+.destinations__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.destinations__subtitle {
+  @include section-subtitle;
+}
+
+.destinations__title {
+  @include section-title;
+}
+
+.destinations__list {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.destination-card {
+  position: relative;
+  width: 380px;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+.destination-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.destination-card__rating {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px 0 0 4px;
+  background-color: rgba(253, 253, 253, 0.4);
+  backdrop-filter: blur(2px);
+  color: #1a3e3e;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.destination-card__info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 90px;
+  padding: 0 32px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(3px);
+  color: #fdfdfd;
+}
+.destination-card__title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.destination-card__description {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.destination-card__price {
+  padding: 8px 16px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.destinations__button {
+  @include secondary-button;
+}
+
+.blog {
+  padding-block: 80px 100px;
+  background-color: var(--color-background-secondary);
+}
+
+.blog__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.blog__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.blog__subtitle {
+  @include section-subtitle;
+}
+
+.blog__title {
+  @include section-title;
+}
+
+.blog__list {
+  display: grid;
+  grid-template-columns: repeat(2, 580px);
+  gap: 24px 20px;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.blog-card {
+  display: flex;
+  gap: 24px;
+  min-height: 312px;
+  padding: 16px;
+  border-radius: 10px;
+  background-color: #fdfdfd;
+  transition: box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+  box-shadow: 0 4px 12px rgba(24, 18, 30, 0.1);
+}
+
+.blog-card__image {
+  flex-shrink: 0;
+  width: 230px;
+  height: 280px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.blog-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 16px;
+}
+
+.blog-card__title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.blog-card:hover .blog-card__title {
+  color: #1a3e3e;
+  text-decoration: underline;
+}
+
+.blog-card__description {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.blog-card__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.blog-card__date {
+  color: #f2be22;
+}
+
+.blog-card__link {
+  color: #1a3e3e;
+  text-decoration: none;
+}
+
+.blog__button {
+  @include secondary-button;
+  margin-top: 50px;
+}
+
+.message-list {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 350px;
+  max-width: calc(100% - 40px);
+}
+
+.message {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  color: #fff;
+  background-color: #121827;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  animation: slide-in 0.3s ease-out;
+}
+
+.message__icon {
+  width: 40px;
+}
+
+.message__title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.message__text {
+  margin: 0;
+}
+
+.message__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
