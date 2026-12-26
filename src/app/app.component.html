@@ -183,7 +183,14 @@
             Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его
             поисками в классической латинской литературе.
           </p>
-          <button class="tour__button" id="tour-program-btn" type="button">Программа тура</button>
+          <button
+            class="tour__button"
+            id="tour-program-btn"
+            type="button"
+            (click)="messageService.addMessage(MessageType.Warn, 'Программа недоступна')"
+          >
+            Программа тура
+          </button>
         </div>
       </div>
     </section>
@@ -215,7 +222,12 @@
               </li>
             }
           </ul>
-          <button class="programs__button" id="programs-price-btn" type="button">
+          <button
+            class="programs__button"
+            id="programs-price-btn"
+            type="button"
+            (click)="messageService.addMessage(MessageType.Info, 'Стоимость отправлена на почту')"
+          >
             Стоимость программ
           </button>
         </div>
@@ -235,5 +247,97 @@
         </div>
       </div>
     </section>
+
+    <section class="destinations">
+      <div class="destinations__container container">
+        <div class="destinations__heading">
+          <span class="destinations__subtitle">по версии отдыхающих</span>
+          <h2 class="destinations__title">Популярные направления</h2>
+        </div>
+
+        <ul class="destinations__list">
+          @for (destination of destinations; track destination.id) {
+            <li class="destination-card">
+              <img
+                class="destination-card__image"
+                [src]="destination.image"
+                [alt]="destination.imageAlt"
+              />
+              <span class="destination-card__rating">
+                <img class="destination-card__star" src="images/star-icon.svg" alt="Рейтинг" />
+                {{ destination.rating | number: '1.1-1' }}
+              </span>
+
+              <div class="destination-card__info">
+                <div>
+                  <h3 class="destination-card__title">{{ destination.title }}</h3>
+                  <p class="destination-card__description">{{ destination.description }}</p>
+                </div>
+                <span class="destination-card__price">{{ destination.price }} $</span>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <button class="destinations__button" type="button"
+        (click)="messageService.addMessage(MessageType.Success, 'Направления получены')"
+        >
+        Рейтинг направлений</button>
+      </div>
+    </section>
+
+    <section class="blog">
+      <div class="blog__container container">
+        <div class="blog__heading">
+          <span class="blog__subtitle">делимся впечатлениями</span>
+          <h2 class="blog__title">Блог о путешествиях</h2>
+        </div>
+
+        <ul class="blog__list">
+          @for (post of blogPosts; track post.id) {
+            <li class="blog-card">
+              <img class="blog-card__image" [src]="post.image" [alt]="post.imageAlt" />
+              <div class="blog-card__content">
+                <h3 class="blog-card__title">{{ post.title }}</h3>
+                <p class="blog-card__description">{{ post.description }}</p>
+                <div class="blog-card__footer">
+                  <span class="blog-card__date">{{ post.date }}</span>
+                  <a class="blog-card__link" href="#">читать статью</a>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <button class="blog__button" type="button"
+        (click)="messageService.addMessage(MessageType.Error, 'Материалы недоступны')"
+        >
+        Другие материалы</button>
+      </div>
+    </section>
   </main>
 }
+
+<ng-template #messageTemplate let-message>
+  <div class="message">
+    <img class="message__icon" src="images/message-icon.svg" alt="" />
+    <div>
+      <p class="message__title">{{ message.type | titlecase }}</p>
+      <p class="message__text">{{ message.text }}</p>
+    </div>
+    <button
+      class="message__close"
+      type="button"
+      aria-label="Закрыть"
+      (click)="messageService.closeMessage(message.id)"
+    >
+      <img src="images/close-icon.svg" alt="" />
+    </button>
+  </div>
+</ng-template>
+
+<div class="message-list" aria-live="polite">
+  @for (message of messageService.getMessages(); track message.id) {
+    <ng-container *ngTemplateOutlet="messageTemplate; context: { $implicit: message }" />
+  }
+</div>
