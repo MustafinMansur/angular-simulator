@@ -10,15 +10,12 @@
   --color-background-secondary: #F3F5F4;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-}
-
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
@@ -27,16 +24,11 @@ body {
 }
 
 .container {
+  max-width: calc(1180px + 32px);
   margin-inline: auto;
-  max-width: 1180px;
+  padding-inline: 16px;
 }
 
 button {
   cursor: pointer;
 }
-
-h1 {
-  margin: 0;
-}
-
-
