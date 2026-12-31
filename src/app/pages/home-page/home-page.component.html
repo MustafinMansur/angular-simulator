@@ -1,0 +1,260 @@
+  <section class="hero">
+      <div class="hero__container container">
+        <h1 class="hero__title">Насладись прогулкой в горах с&nbsp;командой единомышленников</h1>
+
+        <form class="hero__form">
+          <div class="hero__field">
+            <select
+              class="hero__select"
+              id="hero-location-select"
+              name="location"
+              aria-label="Локация для тура"
+              [(ngModel)]="location"
+            >
+              <option value="" disabled>Локация для тура</option>
+              <option value="altai">Алтай</option>
+              <option value="tibet">Тибет</option>
+            </select>
+            <p class="hero__hint">выберите из списка</p>
+          </div>
+
+          <div class="hero__field">
+            <input
+              class="hero__input"
+              id="hero-date-input"
+              type="date"
+              name="date"
+              aria-label="Дата похода"
+              [(ngModel)]="tourDate"
+            />
+            <p class="hero__hint">укажите дату</p>
+          </div>
+
+          <div class="hero__field">
+            <select
+              class="hero__select"
+              id="hero-participants-select"
+              name="participants"
+              aria-label="Участники"
+              [(ngModel)]="participants"
+            >
+              <option value="" disabled>Участники</option>
+              <option value="4">4 человека</option>
+              <option value="5">5 человек</option>
+              <option value="6">6 человек</option>
+              <option value="7">7 и больше</option>
+            </select>
+            <p class="hero__hint">выберите из списка</p>
+          </div>
+
+          <button
+            class="hero__button"
+            id="hero-search-btn"
+            type="submit"
+            [disabled]="!location || !tourDate || !participants"
+          >
+            Найти программу
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="live">
+      <div class="live__container container">
+        <input
+          class="live__input"
+          id="live-input"
+          type="text"
+          placeholder="Живой инпут"
+          aria-label="Живой ввод"
+          [(ngModel)]="liveInputValue"
+        />
+        <span class="live__value">{{ liveInputValue }}</span>
+      </div>
+    </section>
+
+    <section class="tour">
+      <div class="tour__container container">
+        <div class="tour__gallery">
+          <img class="tour__image" src="images/mountain-peak.jpg" alt="Горная вершина в облаках" />
+          <img
+            class="tour__image tour__image--front"
+            src="images/mountain-house.jpg"
+            alt="Дом в горах у леса"
+          />
+          <button
+            class="tour__play-button"
+            id="tour-play-btn"
+            type="button"
+            aria-label="Смотреть видео"
+          >
+            <img class="tour__play-icon" src="images/play-icon.svg" alt="" />
+          </button>
+        </div>
+        <div class="tour__info">
+          <div class="tour__heading">
+            <span class="tour__subtitle">о нашем походе</span>
+            <h2 class="tour__title">Исследуйте все горные массивы мира вместе с нами</h2>
+          </div>
+          <p class="tour__description">
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+            Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его
+            поисками в классической латинской литературе.
+          </p>
+          <button
+            class="tour__button"
+            id="tour-program-btn"
+            type="button"
+            (click)="messageService.showWarn('Программа недоступна')"
+          >
+            Программа тура
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="programs">
+      <div class="programs__container container">
+        <div class="programs__info">
+          <div class="programs__heading">
+            <span class="programs__subtitle">наше предложение</span>
+            <h2 class="programs__title">Лучшие программы для тебя</h2>
+          </div>
+          <p class="programs__description">
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+          </p>
+          <ul class="programs__advantages">
+            @for (advantage of advantages; track advantage.id) {
+              <li class="programs__advantage">
+                <div
+                  class="programs__advantage-icon"
+                  [class]="'programs__advantage-icon--' + advantage.theme"
+                >
+                  <img class="programs__advantage-image" [src]="advantage.icon" alt="" />
+                </div>
+                <div class="programs__advantage-text">
+                  <h3 class="programs__advantage-title">{{ advantage.title }}</h3>
+                  <p class="programs__advantage-description">{{ advantage.description }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+          <button
+            class="programs__button"
+            id="programs-price-btn"
+            type="button"
+            (click)="messageService.showInfo('Стоимость отправлена на почту')"
+          >
+            Стоимость программ
+          </button>
+        </div>
+        <div class="programs__gallery">
+          <img class="programs__image" src="images/turquoise-river.jpg" alt="Бирюзовая река" />
+          <img class="programs__image" src="images/canyon-hiker.jpg" alt="Турист в каньоне" />
+          <img
+            class="programs__image"
+            src="images/snowmobile.jpg"
+            alt="Турист на снегоходе в заснеженных горах"
+          />
+          <img
+            class="programs__image"
+            src="images/mineral-springs.jpg"
+            alt="Минеральные источники"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="destinations">
+      <div class="destinations__container container">
+        <div class="destinations__heading">
+          <span class="destinations__subtitle">по версии отдыхающих</span>
+          <h2 class="destinations__title">Популярные направления</h2>
+        </div>
+
+        <ul class="destinations__list">
+          @for (destination of destinations; track destination.id) {
+            <li class="destination-card">
+              <img
+                class="destination-card__image"
+                [src]="destination.image"
+                [alt]="destination.imageAlt"
+              />
+              <span class="destination-card__rating">
+                <img class="destination-card__star" src="images/star-icon.svg" alt="Рейтинг" />
+                {{ destination.rating | number: '1.1-1' }}
+              </span>
+
+              <div class="destination-card__info">
+                <div>
+                  <h3 class="destination-card__title">{{ destination.title }}</h3>
+                  <p class="destination-card__description">{{ destination.description }}</p>
+                </div>
+                <span class="destination-card__price">{{ destination.price }} $</span>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <button
+          class="destinations__button"
+          type="button"
+          (click)="messageService.showSuccess('Направления получены')"
+        >
+          Рейтинг направлений
+        </button>
+      </div>
+    </section>
+
+    <section class="blog">
+      <div class="blog__container container">
+        <div class="blog__heading">
+          <span class="blog__subtitle">делимся впечатлениями</span>
+          <h2 class="blog__title">Блог о путешествиях</h2>
+        </div>
+
+        <ul class="blog__list">
+          @for (post of blogPosts; track post.id) {
+            <li class="blog-card">
+              <img class="blog-card__image" [src]="post.image" [alt]="post.imageAlt" />
+              <div class="blog-card__content">
+                <h3 class="blog-card__title">{{ post.title }}</h3>
+                <p class="blog-card__description">{{ post.description }}</p>
+                <div class="blog-card__footer">
+                  <span class="blog-card__date">{{ post.date }}</span>
+                  <a class="blog-card__link" href="#">читать статью</a>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <button
+          class="blog__button"
+          type="button"
+          (click)="messageService.showError('Материалы недоступны')"
+        >
+          Другие материалы
+        </button>
+      </div>
+    </section>
+
+    <section class="photo-report">
+      <div class="photo-report__container container">
+        <div class="photo-report__heading">
+          <span class="photo-report__subtitle">фото-отчет</span>
+          <h2 class="photo-report__title">Делимся впечатлениями</h2>
+        </div>
+        <ul class="photo-report__list">
+          @for (photo of photos; track photo.id) {
+            <li class="photo-report__item" [class.photo-report__item--wide]="photo.isWide">
+              <img class="photo-report__image" [src]="photo.image" [alt]="photo.imageAlt" />
+            </li>
+          }
+        </ul>
+
+        <button class="photo-report__button" type="button">Наш pinterest</button>
+      </div>
+    </section>

@@ -1,0 +1,67 @@
+<header class="header">
+  <div class="header__top">
+    <div class="header__top-container container">
+      @if (isClockVisible) {
+        <span class="header__time">{{ currentDate | date: 'dd.MM.yyyy H:mm:ss' }}</span>
+      } @else {
+        <div class="header__counter">
+          <button
+            class="header__counter-button"
+            id="header-increase-btn"
+            type="button"
+            aria-label="Увеличить"
+            (click)="increaseCount()"
+          >
+            +
+          </button>
+          <span class="header__counter-value">{{ clickCount }}</span>
+          <button
+            class="header__counter-button"
+            id="header-decrease-btn"
+            type="button"
+            aria-label="Уменьшить"
+            [disabled]="clickCount === 0"
+            (click)="decreaseCount()"
+          >
+            −
+          </button>
+        </div>
+      }
+
+      <button
+        class="header__toggle-button"
+        id="header-toggle-btn"
+        type="button"
+        (click)="toggleHeaderView()"
+      >
+        {{ isClockVisible ? 'Показать кликер' : 'Показать дату' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="header__container container">
+    <a class="header__logo" routerLink="/">
+      <img class="header__logo-image" src="images/logo.svg" alt="Логотип компании" />
+      <span class="header__logo-text">{{ companyName }}</span>
+    </a>
+
+    <nav class="header__nav">
+      <ul class="header__list">
+        @for (item of navItems; track item.path) {
+          <li class="header__item">
+            <a
+              class="header__link"
+              [routerLink]="item.path"
+              routerLinkActive="header__link--active"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <button class="header__button" id="header-consultation-btn" type="button">Консультация</button>
+  </div>
+</header>

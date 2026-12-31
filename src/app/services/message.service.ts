@@ -7,7 +7,7 @@ export class MessageService {
   private messages: IMessage[] = [];
   private nextId: number = 1;
 
-  addMessage(type: MessageType, text: string): void {
+  private addMessage(type: MessageType, text: string): void {
     const message: IMessage = {
       id: this.nextId++,
       type: type,
@@ -18,7 +18,23 @@ export class MessageService {
 
     setTimeout(() => {
       this.closeMessage(message.id);
-}, 5000);
+    }, 5000);
+  }
+
+  showWarn(text: string): void {
+    this.addMessage(MessageType.Warn, text);
+  }
+
+  showError(text: string): void {
+    this.addMessage(MessageType.Error, text);
+  }
+
+  showSuccess(text: string): void {
+    this.addMessage(MessageType.Success, text);
+  }
+
+  showInfo(text: string): void {
+    this.addMessage(MessageType.Info, text);
   }
 
   closeMessage(id: number): void {
